@@ -67,6 +67,8 @@ int TicTacToe::getMoveCount() const {
     return moveCount;
 }
 
+// feature/undo-move branch
+
 bool TicTacToe::makeMove(int row, int col) {
 
     if (row < 0 || row >= 3 || col < 0 || col >= 3) {
@@ -81,13 +83,15 @@ bool TicTacToe::makeMove(int row, int col) {
 
     }
 
+    // Undo feature: save previous state
+
+    previousBoard = board;
+
+    previousPlayer = currentPlayer;
+
     board[row][col] = currentPlayer;
 
     moveCount++;
-
-    // AI feature: track move history
-
-    moveHistory.push_back({row, col, currentPlayer});
 
     currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
 
